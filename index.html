@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FRIDA BIO COSMETICS</title>
+
+    <style>
+
+        html{
+            scroll-behavior: smooth;
+        }
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            background: #fffaf5;
+        }
+
+        /* MENU */
+
+        header{
+
+            background: black;
+
+            padding: 20px 60px;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 1000;
+        }
+
+        .logo{
+
+            color: gold;
+
+            font-size: 32px;
+
+            font-weight: bold;
+        }
+
+        nav a{
+
+            color: white;
+
+            text-decoration: none;
+
+            margin-left: 25px;
+
+            font-size: 18px;
+
+            transition: 0.3s;
+        }
+
+        nav a:hover{
+            color: gold;
+        }
+
+        /* PAGE ACCUEIL */
+
+        .hero{
+
+            height: 100vh;
+
+            background:
+            linear-gradient(rgba(0,0,0,0.5),
+            rgba(0,0,0,0.5)),
+            url("frida.png");
+
+            background-size: cover;
+
+            background-position: center;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            text-align: center;
+
+            color: white;
+        }
+
+        .hero-text h1{
+
+            font-size: 70px;
+
+            margin-bottom: 20px;
+        }
+
+        .hero-text p{
+
+            font-size: 24px;
+
+            margin-bottom: 35px;
+        }
+
+        .btn{
+
+            background: gold;
+
+            color: black;
+
+            padding: 15px 35px;
+
+            text-decoration: none;
+
+            border-radius: 10px;
+
+            font-size: 20px;
+
+            font-weight: bold;
+
+            transition: 0.3s;
+        }
+
+        .btn:hover{
+            background: white;
+        }
+
+        /* SECTION */
+
+        section{
+            padding: 80px 20px;
+        }
+
+        .title{
+
+            text-align: center;
+
+            font-size: 45px;
+
+            margin-bottom: 50px;
+        }
+
+        /* PRODUITS */
+
+        .product-container{
+
+            display: flex;
+
+            justify-content: center;
+
+            flex-wrap: wrap;
+
+            gap: 30px;
+        }
+
+        .card{
+
+            width: 320px;
+
+            background: white;
+
+            border-radius: 15px;
+
+            overflow: hidden;
+
+            position: relative;
+
+            border: 2px solid #f1f1f1;
+
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+
+            transition: 0.3s;
+        }
+
+        .card:hover{
+
+            transform: translateY(-10px);
+        }
+
+        .card img{
+
+            width: 100%;
+
+            height: 300px;
+
+            object-fit: cover;
+
+            transition: 0.4s;
+        }
+
+        .card:hover img{
+
+            transform: scale(1.05);
+        }
+
+        .badge{
+
+            position: absolute;
+
+            background: red;
+
+            color: white;
+
+            padding: 8px 15px;
+
+            border-radius: 20px;
+
+            margin: 10px;
+
+            font-size: 14px;
+
+            z-index: 10;
+        }
+
+        .card-content{
+
+            padding: 20px;
+
+            text-align: center;
+        }
+
+        .card-content h3{
+
+            font-size: 28px;
+
+            margin-bottom: 10px;
+        }
+
+        .description{
+
+            color: #666;
+
+            margin-bottom: 15px;
+        }
+
+        .price{
+
+            color: green;
+
+            font-size: 28px;
+
+            font-weight: bold;
+
+            margin-bottom: 20px;
+        }
+
+        .buy{
+
+            background: linear-gradient(to right, #000, #444);
+
+            color: white;
+
+            padding: 12px 25px;
+
+            border-radius: 8px;
+
+            text-decoration: none;
+
+            display: inline-block;
+
+            transition: 0.3s;
+        }
+
+        .buy:hover{
+
+            background: gold;
+
+            color: black;
+        }
+
+        /* CLIENTS */
+
+        .clients{
+            background: #f3f3f3;
+        }
+
+        .client-container{
+
+            display: flex;
+
+            justify-content: center;
+
+            flex-wrap: wrap;
+
+            gap: 30px;
+        }
+
+        .client{
+
+            background: white;
+
+            width: 300px;
+
+            padding: 30px;
+
+            border-radius: 15px;
+
+            text-align: center;
+
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .client img{
+
+            width: 90px;
+
+            height: 90px;
+
+            border-radius: 50%;
+
+            object-fit: cover;
+
+            margin-bottom: 15px;
+        }
+
+        .stars{
+
+            color: gold;
+
+            font-size: 22px;
+
+            margin: 10px 0;
+        }
+
+        /* PANIER */
+
+        .panier{
+            background: #fff;
+        }
+
+        .cart{
+
+            max-width: 900px;
+
+            margin: auto;
+
+            background: #f7f7f7;
+
+            padding: 30px;
+
+            border-radius: 15px;
+        }
+
+        .cart-item{
+
+            display: flex;
+
+            align-items: center;
+
+            margin-bottom: 25px;
+
+            background: white;
+
+            padding: 15px;
+
+            border-radius: 10px;
+        }
+
+        .cart-item img{
+
+            width: 120px;
+
+            height: 120px;
+
+            border-radius: 10px;
+
+            object-fit: cover;
+        }
+
+        .cart-info{
+            margin-left: 20px;
+        }
+
+        .cart-info h3{
+            margin-bottom: 10px;
+        }
+
+        .cart-info input{
+
+            width: 70px;
+
+            padding: 8px;
+        }
+
+        .total{
+
+            text-align: center;
+
+            margin-top: 30px;
+        }
+
+        .total h2{
+
+            margin-bottom: 20px;
+
+            font-size: 35px;
+        }
+
+        .pay-btn{
+
+            background: gold;
+
+            padding: 15px 35px;
+
+            border: none;
+
+            border-radius: 10px;
+
+            font-size: 20px;
+
+            cursor: pointer;
+
+            font-weight: bold;
+        }
+
+        .pay-btn:hover{
+
+            background: black;
+
+            color: white;
+        }
+
+        /* PAIEMENTS */
+
+        .payments{
+
+            background: black;
+
+            color: white;
+
+            text-align: center;
+        }
+
+        .payment-box{
+
+            display: flex;
+
+            justify-content: center;
+
+            flex-wrap: wrap;
+
+            gap: 20px;
+        }
+
+        .pay-card{
+
+            background: white;
+
+            color: black;
+
+            padding: 20px 35px;
+
+            border-radius: 10px;
+
+            font-weight: bold;
+
+            font-size: 20px;
+        }
+
+        /* CONTACT */
+
+        .contact{
+            text-align: center;
+        }
+
+        .contact p{
+
+            font-size: 22px;
+
+            margin-bottom: 15px;
+        }
+
+        /* FOOTER */
+
+        footer{
+
+            background: gold;
+
+            text-align: center;
+
+            padding: 20px;
+
+            font-weight: bold;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- MENU -->
+
+    <header>
+
+        <div class="logo">
+            FRIDA BIO
+        </div>
+
+        <nav>
+
+            <a href="#home">Accueil</a>
+
+            <a href="#products">Produits</a>
+
+            <a href="#clients">Clients</a>
+
+            <a href="#panier">Panier</a>
+
+            <a href="#contact">Contact</a>
+
+        </nav>
+
+    </header>
+
+    <!-- PAGE ACCUEIL -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-text">
+
+            <h1>Beauté Naturelle & Bio</h1>
+
+            <p>
+                Découvrez les meilleurs produits
+                cosmétiques bio pour votre peau.
+            </p>
+
+            <a href="#products" class="btn">
+                Voir les produits
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- PRODUITS -->
+
+    <section id="products">
+
+        <h2 class="title">
+            Produits Bio
+        </h2>
+
+        <div class="product-container">
+
+            <!-- PRODUIT 1 -->
+
+            <div class="card">
+
+                <span class="badge">
+                    Nouveau
+                </span>
+
+                <img src="image oil.png" alt="">
+
+                <div class="card-content">
+
+                    <h3>Huile Bio</h3>
+
+                    <p class="description">
+                        Huile naturelle pour hydrater la peau
+                    </p>
+
+                    <p class="price">
+                        1 500 FCFA
+                    </p>
+
+                    <a href="#panier" class="buy">
+                        Ajouter au panier
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- PRODUIT 2 -->
+
+            <div class="card">
+
+                <span class="badge">
+                    Promo
+                </span>
+
+                <img src="créme.png" alt="">
+
+                <div class="card-content">
+
+                    <h3>Crème Naturelle</h3>
+
+                    <p class="description">
+                        Crème bio pour un visage éclatant
+                    </p>
+
+                    <p class="price">
+                        1 500 FCFA
+                    </p>
+
+                    <a href="#panier" class="buy">
+                        Ajouter au panier
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- PRODUIT 3 -->
+
+            <div class="card">
+
+                <span class="badge">
+                    Top Vente
+                </span>
+
+                <img src="savon.png" alt="">
+
+                <div class="card-content">
+
+                    <h3>Savon Bio</h3>
+
+                    <p class="description">
+                        Savon doux naturel pour le corps
+                    </p>
+
+                    <p class="price">
+                        1 500 FCFA
+                    </p>
+
+                    <a href="#panier" class="buy">
+                        Ajouter au panier
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CLIENTS -->
+
+    <section class="clients" id="clients">
+
+        <h2 class="title">
+            Avis des Clients
+        </h2>
+
+        <div class="client-container">
+
+            <div class="client">
+
+                <img src="" alt="">
+
+                <h3>Sarah</h3>
+
+                <div class="stars">
+                    ★★★★★
+                </div>
+
+                <p>
+                    Produits magnifiques et livraison rapide.
+                </p>
+
+            </div>
+
+            <div class="client">
+
+                <img src="frida.png" alt="">
+
+                <h3>Linda</h3>
+
+                <div class="stars">
+                    ★★★★★
+                </div>
+
+                <p>
+                    Ma peau est devenue plus douce grâce à FRIDA BIO.
+                </p>
+
+            </div>
+
+            <div class="client">
+
+                <img src="frida.png" alt="">
+
+                <h3>Maria</h3>
+
+                <div class="stars">
+                    ★★★★★
+                </div>
+
+                <p>
+                    Très bons produits bio, je recommande.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- PANIER -->
+
+    <section class="panier" id="panier">
+
+        <h2 class="title">
+            Votre Panier
+        </h2>
+
+        <div class="cart">
+
+            <div class="cart-item">
+
+                <img src="image 4.png" alt="">
+
+                <div class="cart-info">
+
+                    <h3>Huile Bio</h3>
+
+                    <p>Prix : 1 500 FCFA</p>
+
+                    <label>Quantité :</label>
+
+                    <input type="number" value="1" min="1">
+
+                </div>
+
+            </div>
+
+            <div class="total">
+
+                <h2>
+                    Total : 1 500 FCFA
+                </h2>
+
+                <button class="pay-btn">
+                    Payer maintenant
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- PAIEMENTS -->
+
+    <section class="payments">
+
+        <h2 class="title">
+            Modes de Paiement
+        </h2>
+
+        <div class="payment-box">
+
+            <div class="pay-card">
+                Flooz
+            </div>
+
+            <div class="pay-card">
+                TMoney
+            </div>
+
+            <div class="pay-card">
+                Visa
+            </div>
+
+            <div class="pay-card">
+                MasterCard
+            </div>
+
+            <div class="pay-card">
+                PayPal
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CONTACT -->
+
+    <section class="contact" id="contact">
+
+        <h2 class="title">
+            Contact
+        </h2>
+
+        <p>
+            📞 +228 90 00 00 00
+        </p>
+
+        <p>
+            📍 Lomé - Togo
+        </p>
+
+        <p>
+            📧 fridabiocosmetics@gmail.com
+        </p>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        FRIDA BIO COSMETICS © 2026
+
+    </footer>
+
+</body>
+
+</html>
